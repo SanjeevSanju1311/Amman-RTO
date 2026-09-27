@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sri Amman Online Service - Your trusted partner for RTO works, vehicle insurance, and documentation services in Pollachi, Valparai & Udumalaipettai.">
+    <meta name="keywords" content="RTO Consultant, Vehicle Insurance, Pollachi, Valparai, Driving License, RC Transfer">
+    <title>Sri Amman Online Service - All RTO Works & Vehicle Insurance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loader-container" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <i class="fas fa-car"></i>
+            </div>
+            <h2 class="loader-text">Sri Amman <span style="color:var(--secondary)">Online Service</span></h2>
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                    <div class="logo-text">
+                        <h1 data-i18n="logoTitle">Sri Amman</h1>
+                        <span data-i18n="logoSubtitle">Online Service</span>
+                    </div>
+                </div>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" data-i18n="navHome">Home</a></li>
+                    <li><a href="#about" data-i18n="navAbout">About Us</a></li>
+                    <li><a href="#services" data-i18n="navServices">Services</a></li>
+                    <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+                    
+                </ul>
+
+                <div class="nav-extras">
+
+
+                    <a href="tel:+919942083344" class="btn btn-primary" data-i18n="navCall" style="padding: 8px 20px; font-size: 0.85rem; border-radius: 50px; margin-left: 15px;">Call Me</a>
+
+                    <div class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <!-- New Hero Section Design -->
+    <style>
+        /* New Hero Styles */
+        .new-hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            z-index: 1;
+            background-color: #ffffff;
+            padding-top: 60px; /* Offset for navbar */
+        }
+        .new-hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('hero-new-bg.jpg') no-repeat center right;
+            background-size: cover;
+            z-index: -2;
+        }
+        @media (max-width: 768px) {
+            .new-hero-bg {
+                background-image: url('hero-new-bg-mobile.jpg');
+                background-position: center bottom;
+            }
+        }
+        .new-hero-gradient {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, rgba(255,255,255,0.95) 25%, rgba(255,255,255,0.3) 45%, transparent 60%);
+            z-index: -1;
+        }
+        @media (max-width: 991px) {
+            .new-hero-gradient { background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.4) 50%, transparent 100%); }
+        }
+        .new-hero-curve {
+            position: absolute;
+            bottom: -2px; left: 0; width: 100%;
+            z-index: 0;
+            line-height: 0;
+        }
+        .new-hero-curve svg { width: 100%; height: auto; display: block; }
+        .hero-content-wrapper {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-top: -80px; /* Push up slightly to balance bottom marquee */
+        }
+        .hero-text-side { width: 55%; padding-right: 40px; }
+        @media (max-width: 991px) { .hero-text-side { width: 100%; padding-right: 0; text-align: center; } }
+        .hero-label {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: 0.85rem; font-weight: 700; color: #94a3b8; letter-spacing: 2px;
+            margin-bottom: 20px; text-transform: uppercase;
+        }
+        .hero-label::before { content:''; width: 30px; height: 2px; background: #f59e0b; display: inline-block; }
+        .new-hero h1 {
+            font-size: 4.2rem; font-weight: 900; color: #0f172a; line-height: 1.1; margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        .new-hero h1 span { color: #f59e0b; }
+        @media (max-width: 768px) { .new-hero h1 { font-size: 2.8rem; } }
+        .new-hero p {
+            font-size: 1.1rem; color: #475569; margin-bottom: 30px; max-width: 500px; line-height: 1.6;
+        }
+        @media (max-width: 991px) { .new-hero p { margin: 0 auto 30px; } }
+        .hero-actions { display: flex; gap: 20px; }
+        @media (max-width: 991px) { .hero-actions { justify-content: center; } }
+        @media (max-width: 576px) { .hero-actions { flex-direction: column; gap: 15px; } }
+        
+        .btn-dark {
+            background: #0f172a; color: white; padding: 15px 30px; border-radius: 30px;
+            font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;
+            transition: 0.3s; box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2); white-space: nowrap;
+        }
+        .btn-dark:hover { background: #1e293b; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(15, 23, 42, 0.3); color: white; }
+        
+        .btn-white {
+            background: white; color: #0f172a; padding: 15px 30px; border-radius: 30px;
+            font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid #e2e8f0; white-space: nowrap;
+        }
+        .btn-white i { color: #f59e0b; }
+        .btn-white:hover { box-shadow: 0 15px 30px rgba(0,0,0,0.1); transform: translateY(-3px); color: #0f172a; }
+
+        /* Floating Badges */
+        .hero-badges-side { width: 45%; position: relative; height: 400px; }
+        @media (max-width: 991px) { .hero-badges-side { display: none; } }
+        .floating-badge {
+            position: absolute; background: rgba(255,255,255,0.9); backdrop-filter: blur(10px);
+            padding: 15px 20px; border-radius: 16px; display: flex; align-items: center; gap: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.8);
+            animation: float-badge 6s ease-in-out infinite;
+        }
+        .floating-badge.b1 { top: 5%; right: 0; animation-delay: 0s; }
+        .floating-badge.b2 { top: 35%; right: 30%; animation-delay: 2s; }
+        .floating-badge.b3 { top: 70%; right: 10%; animation-delay: 4s; }
+        .badge-icon {
+            width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+        }
+        .b1 .badge-icon { background: #ecfdf5; color: #10b981; }
+        .b2 .badge-icon { background: #fff7ed; color: #f59e0b; }
+        .b3 .badge-icon { background: #eff6ff; color: #3b82f6; }
+        .badge-text h4 { font-size: 0.95rem; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+        .badge-text p { font-size: 0.75rem; color: #64748b; margin: 0; }
+        @keyframes float-badge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* Quick Services Marquee Animation - Linear & Non-clickable */
+        .quick-services-wrapper {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            overflow: hidden;
+            display: flex;
+            background: rgba(255, 255, 255, 0.95);
+            border-top: 1px solid #f1f5f9;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.03);
+            pointer-events: none;
+            user-select: none;
+        }
+        .qs-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 25s linear infinite;
+            padding: 12px 0;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .qs-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 30px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1e293b;
+            white-space: nowrap;
+        }
+        .qs-item i {
+            color: #f59e0b;
+            font-size: 1.2rem;
+        }
+        .qs-separator {
+            color: #cbd5e1;
+            font-size: 1.2rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+
+    </style>
+
+    <section class="new-hero" id="home">
+        <div class="new-hero-bg"></div>
+        <div class="new-hero-gradient"></div>
+        <div class="new-hero-curve">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120H1440V0C1440 0 1080 120 720 120C360 120 0 0 0 0V120Z" fill="#ffffff"/>
+            </svg>
+        </div>
+
+        <div class="container hero-content-wrapper">
+            <div class="hero-text-side">
+                <div class="hero-label">PROFESSIONAL RTO CONSULTANTS</div>
+                <h1>Sri Amman<br><span>Online Service</span></h1>
+                <p>Your trusted partner for all RTO works, vehicle insurance, and documentation services in Pollachi, Valparai & Udumalaipettai.</p>
+                <div class="hero-actions">
+                    <a href="tel:+919942083344" class="btn-dark">
+                        <i class="fas fa-phone-alt"></i> CALL 99420 83344
+                    </a>
+                    <a href="#services" class="btn-white">
+                        <i class="fas fa-th"></i> OUR SERVICES
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-badges-side">
+                <div class="floating-badge b1">
+                    <div class="badge-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="badge-text">
+                        <h4>Vehicle Insurance</h4>
+                        <p>Trusted & Secure</p>
+                    </div>
+                </div>
+                <div class="floating-badge b2">
+                    <div class="badge-icon"><i class="fas fa-file-signature"></i></div>
+                    <div class="badge-text">
+                        <h4>RTO Documentation</h4>
+                        <p>Hassle-free process</p>
+                    </div>
+                </div>
+                <div class="floating-badge b3">
+                    <div class="badge-icon"><i class="fas fa-clock"></i></div>
+                    <div class="badge-text">
+                        <h4>Fast & Reliable</h4>
+                        <p>On-time Service</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Infinite Marquee Quick Services positioned at bottom of 100vh hero -->
+        <div class="quick-services-wrapper">
+            <div class="qs-marquee-track">
+                <!-- Group 1 -->
+                <div class="qs-item"><i class="fas fa-exchange-alt"></i> RC Transfer</div>
+                <div class="qs-separator">•</div>
+                <div class="qs-item"><i class="fas fa-car"></i> New Registration</div>
+                <div class="qs-separator">•</div>
+                <div class="qs-item"><i class="fas fa-shield-alt"></i> Vehicle Insurance</div>
+                <div class="qs-separator">•</div>
+                <div class="qs-item"><i class="fas fa-home"></i> Address Change</div>
+                <div class="qs-separator">•</div>
+                <div class="qs-item"><i class="fas fa-file-contract"></i> NOC & Permits</div>
+                <div class="qs-separator">•</div>
+                <div class="qs-item"><i class="fas fa-file-alt"></i> Other Services</div>
+                <div class="qs-separator">•</div>
+                <!-- Group 2 (Duplicated for infinite scroll) -->
+                <div class="qs-item"><i class="fas fa-exchange-alt"></i> RC Transfer</div>
+                <div class="qs-separator">•</div>
+                <div class="qs-item"><i class="fas fa-car"></i> New Registration</div>
+                <div class="qs-separator">•</div>
+                <div class="qs-item"><i class="fas fa-shield-alt"></i> Vehicle Insurance</div>
+                <div class="qs-separator">•</div>
+                <div class="qs-item"><i class="fas fa-home"></i> Address Change</div>
+                <div class="qs-separator">•</div>
+                <div class="qs-item"><i class="fas fa-file-contract"></i> NOC & Permits</div>
+                <div class="qs-separator">•</div>
+                <div class="qs-item"><i class="fas fa-file-alt"></i> Other Services</div>
+                <div class="qs-separator">•</div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h4 data-i18n="sectionAbout">About Us</h4>
+                    <h2 data-i18n="aboutTitle">Your Trusted Partner for All RTO Needs</h2>
+
+                    <p data-i18n="aboutP1">Sri Amman Online Service is your one-stop solution for all RTO related works
+                        and vehicle
+                        insurance needs. Serving Pollachi, Valparai, and Udumalaipettai regions, we ensure hassle-free
+                        processing of your documents.</p>
+                    <p data-i18n="aboutP2">Led by Gobinath M, RTO Consultant, we provide professional assistance for
+                        licenses, RC transfers,
+                        and all other transport department formalities.</p>
+
+                    <div class="about-features-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h5 data-i18n="featExpert">Expert Guidance</h5>
+                                <p data-i18n="featExpertDesc">Professional advice for all procedures</p>
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h5 data-i18n="featTime">Time Saving</h5>
+                                <p data-i18n="featTimeDesc">Fast processing with minimal delays</p>
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h5 data-i18n="featSecure">Secure & Reliable</h5>
+                                <p data-i18n="featSecureDesc">Your documents are safe with us</p>
+                            </div>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-headset"></i>
+                            <div>
+                                <h5 data-i18n="featSupport">Customer Support</h5>
+                                <p data-i18n="featSupportDesc">Dedicated support throughout</p>
+                            </div>
+                        </div>
+
+                        <!-- Added Stats to Grid -->
+                        <div class="feature-card highlight-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <div>
+                                <h5><span class="counter" data-target="10">0</span>+</h5>
+                                <p data-i18n="expYears">Years of Experience</p>
+                            </div>
+                        </div>
+                        <div class="feature-card highlight-card">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h5><span class="counter" data-target="1000">0</span>+</h5>
+                                <p data-i18n="happyClients">Happy Clients</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-image-wrapper">
+                    <div class="about-slider-container">
+                        <!-- 5 Images Slideshow -->
+                        <div class="about-slide active">
+                            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80"
+                                class="about-slide-img" alt="RTO Services" loading="lazy">
+                        </div>
+                        <div class="about-slide">
+                            <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80"
+                                class="about-slide-img" alt="Driving License" loading="lazy">
+                        </div>
+                        <div class="about-slide">
+                            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80"
+                                class="about-slide-img" alt="Vehicle Insurance" loading="lazy">
+                        </div>
+                        <div class="about-slide">
+                            <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=80"
+                                class="about-slide-img" alt="Safe Driving" loading="lazy">
+                        </div>
+                        <div class="about-slide">
+                            <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80"
+                                class="about-slide-img" alt="Happy Clients" loading="lazy">
+                        </div>
+                    </div>
+
+                    <!-- Review Slider -->
+                    <div class="review-slider-wrapper">
+                        <!-- Review 1 -->
+                        <div class="review-slide active-review">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar" style="background: #e0f2fe; color: #0284c7;">R</div>
+                                    <p class="reviewer-name">Ramesh Kumar</p>
+                                </div>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">"Excellent service! Got my driving license renewed without any
+                                hassle. Highly recommended."</p>
+                        </div>
+                        <!-- Review 2 -->
+                        <div class="review-slide">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar" style="background: #dcfce7; color: #166534;">S</div>
+                                    <p class="reviewer-name">Sarah P.</p>
+                                </div>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">"Very professional approach. The vehicle insurance process was quick
+                                and transparent."</p>
+                        </div>
+                        <!-- Review 3 -->
+                        <div class="review-slide">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar" style="background: #fef9c3; color: #854d0e;">K</div>
+                                    <p class="reviewer-name">Karthik S.</p>
+                                </div>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">"Best RTO consultant in Pollachi. They handled my complex
+                                documentation perfectly."</p>
+                        </div>
+                        <!-- Review 4 -->
+                        <div class="review-slide">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar" style="background: #f3e8ff; color: #6b21a8;">P</div>
+                                    <p class="reviewer-name">Priya M.</p>
+                                </div>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">"Saved so much time! Friendly staff and clear guidance throughout the
+                                process."</p>
+                        </div>
+                        <!-- Review 5 -->
+                        <div class="review-slide">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar" style="background: #ffe4e6; color: #9f1239;">A</div>
+                                    <p class="reviewer-name">Arun Vijay</p>
+                                </div>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">"Reliable and trustworthy. 5 stars for their prompt response and
+                                support."</p>
+                        </div>
+                    </div>
+                </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="sectionServices">Our RTO Services</h2>
+                <p data-i18n="servicesDesc">Comprehensive transport department services tailored for your needs</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3 data-i18n="servLL">New Learning Licence</h3>
+                    <p data-i18n="servLLDesc">Complete assistance for obtaining a new Learner's License for all vehicle
+                        classes.</p>
+                <button class="btn btn-secondary learn-more-btn" style="margin-top:15px; width:100%; padding:10px; font-size: 0.8rem;" onclick="openServiceModal(this)">Learn More</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <i class="fas fa-id-card-alt"></i>
+                    </div>
+                    <h3 data-i18n="servDL">New Driving Licence</h3>
+                    <p data-i18n="servDLDesc">Hassle-free processing for fresh Driving License applications.</p>
+                <button class="btn btn-secondary learn-more-btn" style="margin-top:15px; width:100%; padding:10px; font-size: 0.8rem;" onclick="openServiceModal(this)">Learn More</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3 data-i18n="servRenew">Renewal of Licence</h3>
+                    <p data-i18n="servRenewDesc">Quick renewal services for expired driving licenses.</p>
+                <button class="btn btn-secondary learn-more-btn" style="margin-top:15px; width:100%; padding:10px; font-size: 0.8rem;" onclick="openServiceModal(this)">Learn More</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 data-i18n="servIns">Vehicle Insurance</h3>
+                    <p data-i18n="servInsDesc">Comprehensive vehicle insurance solutions for all types of vehicles.</p>
+                <button class="btn btn-secondary learn-more-btn" style="margin-top:15px; width:100%; padding:10px; font-size: 0.8rem;" onclick="openServiceModal(this)">Learn More</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3 data-i18n="servName">Name Transfer</h3>
+                    <p data-i18n="servNameDesc">Seamless ownership transfer process for used vehicles.</p>
+                <button class="btn btn-secondary learn-more-btn" style="margin-top:15px; width:100%; padding:10px; font-size: 0.8rem;" onclick="openServiceModal(this)">Learn More</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <h3 data-i18n="servHP">HP - Add & Termination</h3>
+                    <p data-i18n="servHPDesc">Hypothecation addition and termination services for financed vehicles.</p>
+                <button class="btn btn-secondary learn-more-btn" style="margin-top:15px; width:100%; padding:10px; font-size: 0.8rem;" onclick="openServiceModal(this)">Learn More</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 data-i18n="servAddr">Change of Ownership & Address</h3>
+                    <p data-i18n="servAddrDesc">Documentation services for change of address in RC and license.</p>
+                <button class="btn btn-secondary learn-more-btn" style="margin-top:15px; width:100%; padding:10px; font-size: 0.8rem;" onclick="openServiceModal(this)">Learn More</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3 data-i18n="servRC">RC Renewal</h3>
+                    <p data-i18n="servRCDesc">Renewal of Registration Certificate (RC) for older vehicles.</p>
+                <button class="btn btn-secondary learn-more-btn" style="margin-top:15px; width:100%; padding:10px; font-size: 0.8rem;" onclick="openServiceModal(this)">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about our RTO services</p>
+            </div>
+            <div class="faq-content">
+                <details style="margin-bottom: 10px; padding: 15px; background: var(--white); border-radius: 8px; box-shadow: var(--shadow);">
+                    <summary style="font-weight: bold; cursor: pointer; color: var(--primary);">What documents are required for RC transfer?</summary>
+                    <p style="margin-top: 10px; color: var(--text-light);">Original RC, Form 29 & 30, valid insurance, PUC certificate, address proof, and passport size photos.</p>
+                </details>
+                <details style="margin-bottom: 10px; padding: 15px; background: var(--white); border-radius: 8px; box-shadow: var(--shadow);">
+                    <summary style="font-weight: bold; cursor: pointer; color: var(--primary);">How long does driving license renewal take?</summary>
+                    <p style="margin-top: 10px; color: var(--text-light);">Usually, the renewed driving license is dispatched within 10-15 working days after application approval.</p>
+                </details>
+                <details style="margin-bottom: 10px; padding: 15px; background: var(--white); border-radius: 8px; box-shadow: var(--shadow);">
+                    <summary style="font-weight: bold; cursor: pointer; color: var(--primary);">Do you provide services in Valparai?</summary>
+                    <p style="margin-top: 10px; color: var(--text-light);">Yes, we provide all RTO and vehicle insurance services across Pollachi, Valparai, and Udumalaipettai.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Contact Section -->
+    <section class="section" id="contact" style="background: linear-gradient(135deg, #f0f8ff 0%, #f5f3ff 100%); position: relative; overflow: hidden; padding-bottom: 80px;">
+        <!-- Background Blobs -->
+        <div style="position: absolute; top: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(147, 197, 253, 0.4) 0%, rgba(255,255,255,0) 70%); border-radius: 50%; z-index: 0;"></div>
+        <div style="position: absolute; bottom: -100px; right: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(196, 181, 253, 0.4) 0%, rgba(255,255,255,0) 70%); border-radius: 50%; z-index: 0;"></div>
+        
+        <div class="container" style="position: relative; z-index: 1;">
+            
+            <div style="text-align: center; margin-bottom: 30px;">
+                <span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.8); padding: 5px 15px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; color: #64748b; margin-bottom: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                    <div style="width: 8px; height: 8px; border-radius: 50%; background: #3b82f6;"></div> LET'S CONNECT
+                </span>
+                <h2 style="font-size: 2.8rem; font-weight: 800; color: #0f172a; margin-bottom: 10px; letter-spacing: -1px;">
+                    Get in <span style="background: linear-gradient(to right, #3b82f6, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent;">Touch</span>
+                </h2>
+                <div style="width: 60px; height: 4px; background: linear-gradient(to right, #0ea5e9, #6366f1); margin: 0 auto 20px; border-radius: 2px;"></div>
+                <p style="color: #64748b; max-width: 600px; margin: 0 auto; font-size: 1.1rem;">
+                    We'd love to hear from you. Feel free to reach us through any of the options below.
+                </p>
+            </div>
+
+            <div class="premium-contact-grid">
+                
+                <!-- Call Us Card -->
+                <div class="p-contact-card" style="background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%); border: 1px solid #ffedd5;">
+                    <div class="p-card-header">
+                        <div class="p-icon-circle" style="background: linear-gradient(135deg, #f97316, #ea580c); box-shadow: 0 10px 20px rgba(249, 115, 22, 0.3);">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="p-card-title">
+                            <h3 data-i18n="contactCall">Call Us</h3>
+                            <p>Speak with our team directly for quick support.</p>
+                        </div>
+                        
+                    </div>
+                    <div class="p-card-bottom" style="background: rgba(255, 255, 255, 0.8);">
+                        <div class="p-detail-item"><i class="fas fa-phone-alt" style="color: #f97316;"></i> <a href="tel:+919942083344" style="color: #334155; font-weight: 600;">99420 83344</a></div>
+                        <div class="p-detail-item"><i class="fas fa-phone-alt" style="color: #f97316;"></i> <a href="tel:+917010392166" style="color: #334155; font-weight: 600;">70103 92166</a></div>
+                    </div>
+                </div>
+
+                <!-- Email Us Card -->
+                <div class="p-contact-card" style="background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border: 1px solid #dbeafe;">
+                    <div class="p-card-header">
+                        <div class="p-icon-circle" style="background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="p-card-title">
+                            <h3 data-i18n="contactEmail">Email Us</h3>
+                            <p>Drop us a message and we'll get back to you soon.</p>
+                        </div>
+                        
+                    </div>
+                    <div class="p-card-bottom" style="background: rgba(255, 255, 255, 0.8);">
+                        <div class="p-detail-item"><i class="fas fa-envelope" style="color: #3b82f6;"></i> <a href="mailto:tamilangobi@gmail.com" style="color: #334155; font-weight: 600;">tamilangobi@gmail.com</a> <i class="far fa-copy" style="margin-left: auto; color: #94a3b8; cursor: pointer;"></i></div>
+                    </div>
+                </div>
+
+                <!-- Visit Us Card -->
+                <div class="p-contact-card" style="background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%); border: 1px solid #dcfce7;">
+                    <div class="p-card-header">
+                        <div class="p-icon-circle" style="background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="p-card-title">
+                            <h3 data-i18n="contactVisit">Visit Us</h3>
+                            <p>Come and meet us at our office.</p>
+                        </div>
+                        
+                    </div>
+                    <div class="p-card-bottom" style="background: rgba(255, 255, 255, 0.8);">
+                        <div class="p-detail-item"><i class="fas fa-map-marker-alt" style="color: #10b981;"></i> <span style="color: #334155; font-weight: 600; font-size: 0.9rem;" data-i18n="contactAddr">#1, Kumarasamy Layout, Near RTO, Pollachi</span></div>
+                    </div>
+                </div>
+
+                <!-- Hours Card -->
+                <div class="p-contact-card" style="background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%); border: 1px solid #f3e8ff;">
+                    <div class="p-card-header">
+                        <div class="p-icon-circle" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed); box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="p-card-title">
+                            <h3 data-i18n="contactHours">Hours</h3>
+                            <p>We're here to help during business hours.</p>
+                        </div>
+                        
+                    </div>
+                    <div class="p-card-bottom" style="background: rgba(255, 255, 255, 0.8);">
+                        <div class="p-detail-item" style="margin-bottom: 5px;"><i class="far fa-calendar-alt" style="color: #8b5cf6;"></i> <span style="color: #334155; font-weight: 600; font-size: 0.9rem;">Mon - Sat: 9:00 AM - 7:00 PM</span></div>
+                        <div class="p-detail-item"><i class="fas fa-ban" style="color: #8b5cf6;"></i> <span style="color: #334155; font-weight: 600; font-size: 0.9rem;">Sunday: Closed</span></div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Quick Message Form & Map Below -->
+            <div class="quick-msg-grid" style="margin-top: 30px; background: rgba(255,255,255,0.7); padding: 25px; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.5);">
+                <div>
+                    <h4 style="margin-bottom: 20px; color: var(--primary); font-size: 1.5rem;">Send a Quick Message</h4>
+                    <form id="whatsappForm" onsubmit="sendToWhatsApp(event)" style="display: flex; flex-direction: column; gap: 15px;">
+                        <input type="text" id="waName" placeholder="Your Name" required style="padding: 15px; border: 1px solid #e2e8f0; border-radius: 12px; font-family: 'Poppins', sans-serif; background: #f8fafc;">
+                        <input type="text" id="waPlace" placeholder="Your Place/Location" required style="padding: 15px; border: 1px solid #e2e8f0; border-radius: 12px; font-family: 'Poppins', sans-serif; background: #f8fafc;">
+                        <input type="tel" id="waPhone" placeholder="Phone Number" required style="padding: 15px; border: 1px solid #e2e8f0; border-radius: 12px; font-family: 'Poppins', sans-serif; background: #f8fafc;">
+                        <textarea id="waMessage" placeholder="How can we help?" rows="4" required style="padding: 15px; border: 1px solid #e2e8f0; border-radius: 12px; font-family: 'Poppins', sans-serif; background: #f8fafc;"></textarea>
+                        <button type="submit" class="btn btn-primary" style="border-radius: 12px; border: none; cursor: pointer; background: linear-gradient(135deg, #25D366, #128C7E); color: white; padding: 15px; font-size: 1rem; margin-top: 5px;">
+                            <i class="fab fa-whatsapp" style="font-size: 1.2rem; margin-right: 10px;"></i> Send via WhatsApp
+                        </button>
+                    </form>
+                </div>
+                <div class="map-wrapper" style="border-radius: 20px; overflow: hidden; height: 100%; min-height: 350px;">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15662.664448557343!2d77.016667!3d10.65!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba837b7dcea0cdd%3A0x6e269f82d1c68615!2sPollachi%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1683888000000!5m2!1sen!2sin"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width: 100%; height: 100%; border: 0;"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-car"></i>
+                        <div>
+                            <h2>Sri Amman</h2>
+                            <span>Online Service</span>
+                        </div>
+                    </div>
+                    <p>Your trusted partner for all RTO-related services. We provide efficient, reliable, and
+                        professional solutions for all your transportation documentation needs.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Driving License</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> RC Book Services</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Vehicle Insurance</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Name Transfer</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Pollachi - 642 001</li>
+                        <li><i class="fas fa-phone-alt"></i> 99420 83344</li>
+                        <li><i class="fas fa-phone-alt"></i> 70103 92166</li>
+                        <li><i class="fas fa-envelope"></i> tamilangobi@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 Sri Amman Online Service. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky WhatsApp -->
+    <a href="https://wa.me/919942083344" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js" defer></script>
+
+    <!-- Service Modal -->
+    <div id="serviceModal" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; overflow:auto; background-color:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+        <div style="background-color:#fff; margin:auto; padding:30px; border-radius:12px; max-width:500px; width:90%; position:relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <span onclick="document.getElementById('serviceModal').style.display='none'" style="position:absolute; right:20px; top:15px; font-size:24px; cursor:pointer; color:#333;">&times;</span>
+            <h3 id="modalTitle" style="color:var(--primary); margin-bottom:15px;">Service Details</h3>
+            <p id="modalDesc" style="color:var(--text-light); margin-bottom:20px;"></p>
+            <h4 style="margin-bottom:10px;">Required Documents:</h4>
+            <ul id="modalDocs" style="list-style-type:disc; padding-left:20px; color:var(--text-light); line-height:1.6; margin-bottom:25px;">
+                <li>Original RC / License</li>
+                <li>Valid Insurance</li>
+                <li>Address Proof</li>
+                <li>Passport Size Photos</li>
+            </ul>
+            <a href="#contact" onclick="document.getElementById('serviceModal').style.display='none'" class="btn btn-primary" style="width:100%;">Contact Us to Apply</a>
+        </div>
+    </div>
+
+</body>
+
+</html>
