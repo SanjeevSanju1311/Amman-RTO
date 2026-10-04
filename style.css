@@ -1594,3 +1594,6 @@
 
 .quick-msg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 @media (max-width: 768px) { .quick-msg-grid { grid-template-columns: 1fr !important; } }
+
+html, body { overflow-x: hidden !important; width: 100% !important; max-width: 100vw !important; }
+
